@@ -918,12 +918,7 @@ fn main() -> std::process::ExitCode {
     // VectorCraft's own Fonts folder, which text.addFontFiles copies fonts into.
     prefs_dir::install_fonts();
     prefs_dir::install_saved_font_list("app");
-    // Language packs: installs and index fetches run on their own threads, so the window keeps
-    // working while a pack downloads.
-    prefs_dir::use_language_packs();
-    vectorcraft_engine::packs::run_in_background(true);
-    // Missing Fonts offers downloads into the font store the Craft apps share.
-    vectorcraft_ui_egui::font_downloads::use_font_store();
+    // StormOS installs language data and fonts through its package channel.
     // The font menu lists the collections, tags and favorites of the user's font library. A run without preferences
     // reads none, so it shows the same menu on every computer.
     if prefs_enabled() {
@@ -1263,9 +1258,8 @@ fn main() -> std::process::ExitCode {
                 let wayland_pen = wayland_reader.map(|reader| reader.start(ctx));
                 app.host = Arc::new(host);
                 app.adopt_context(&cc.egui_ctx);
-                // A nightly is updated by the Launcher: it never checks for a stable release, which
-                // would install this program's own updater over the nightly build.
-                app.set_startup_update_check(!nightly);
+                // StormOS supplies updates through its package channel.
+                app.set_startup_update_check(false);
                 safe_mode::after_start(&mut app, stopped);
                 // Loads started later (a preference change, the end of Safe Mode) are waited for,
                 // after the launch's own.

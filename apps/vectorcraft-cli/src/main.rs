@@ -263,9 +263,6 @@ fn main() -> ExitCode {
     mac_fonts::install();
     prefs_dir::install_fonts();
     prefs_dir::install_saved_font_list("cli");
-    // The Language packs installed in the shared font store; `proof.installPack` returns once
-    // installed.
-    prefs_dir::use_language_packs();
     let mut args = match text_args(std::env::args_os().skip(1)) {
         Ok(args) => args,
         Err(e) => {

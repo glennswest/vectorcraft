@@ -17,7 +17,8 @@ use craft::update::updater::{Action, Status, Updater};
 /// profile fence refuses.
 #[cfg(not(target_arch = "wasm32"))]
 const fn app_updates_allowed_for(identity: crate::os_window::LaunchIdentity) -> bool {
-    crate::os_window::stable_services_for(identity)
+    let _ = identity;
+    false
 }
 
 #[cfg(not(target_arch = "wasm32"))]
